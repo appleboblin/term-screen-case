@@ -3,7 +3,22 @@
 A 3D-printed desk case shaped like an old CRT computer. It holds a Seeed XIAO nRF52840 and a
 Waveshare 1.69" Touch LCD (27057). The screen's firmware is `zmk-term-screen`, built from `zmk-config`.
 
-3D preview: open `viewer/dongle-housing.html` in a browser, or <https://claude.ai/artifact/PM33Hym6bUcTRjz61TePo8> (private).
+![The retro monitor case with the small keyboard stand](images/monitor.png)
+
+These are pictures of the 3D model, not photos. To turn it around and try the options yourself, download
+`viewer/dongle-housing.html` and open it in a browser.
+
+| Pulled apart | Back |
+| --- | --- |
+| ![The frame, screen, bezel, shell and stand pulled apart](images/parts.png) | ![The back, with vents and the USB port](images/back.png) |
+
+**Colours:** Beige + NES, NES, IBM Model M, BBC Micro
+
+![The case in four colour themes](images/colours.png)
+
+**Stands:** plain, small keyboard, large keyboard
+
+![The case on each of the three stands](images/stands.png)
 
 ## Where things stand (Dec 4, 2026)
 
@@ -85,6 +100,7 @@ The design is OpenSCAD code:
 | `case.scad` | The first design, a plain wedge. Kept as an alternative; prints from `stl/case-*.stl` |
 | `parts/` | 3D models of the XIAO (official) and the screen (approximate) |
 | `viewer/` | The 3D preview, its screenshots and the script that updates it |
+| `images/` | The pictures in this README |
 
 ```bash
 nix shell nixpkgs#openscad

@@ -106,6 +106,7 @@ The design is OpenSCAD code:
 nix shell nixpkgs#openscad
 ./build.sh monitor          # rebuild the print files and check that no parts overlap (takes several minutes)
 python3 viewer/update.py    # put the new parts into the 3D preview
+viewer/pictures.sh          # redo the pictures in this README
 ```
 
 Useful settings in `monitor.scad`:

@@ -1,4 +1,4 @@
-// Desk housing for the XIAO nRF52840 + Waveshare 1.69" Touch LCD (27057).
+// Desk housing for the XIAO nRF52840 + Waveshare 1.69" LCD Module (24382, no touch).
 // Two printed parts: "tray" (holds the screen) and "base" (holds the XIAO).
 // part: assembly | tray | base | display | xiao | clash_*   (clash_* should be empty)
 part = "assembly";
@@ -25,7 +25,7 @@ neck = 6;  back = 25;
 zc = 1 + outer.y/2*sin(tilt) + neck*cos(tilt);   // seam centre height
 plug = [outer.x - 2*(wall+fit), outer.y - 2*(wall+fit)];
 r_plug = r_out - wall - fit;
-seat = floor_t;  ledge = seat + stack_h;  top = ledge + rim;
+seat = floor_t;  ledge = seat + stack_h;  top = ledge + glass_t + rim;   // tray face rim above the glass
 pcb_z = usb_z + 1.6;  pcb_y = back - wall - 0.2;  // underside, USB edge
 
 module rr(s, r) offset(r) square([s.x-2*r, s.y-2*r], center=true);
@@ -92,7 +92,7 @@ module cradle() {
   translate([-5, y0-0.2-1.6, 1]) cube([10, 1.6, pcb_z+xiao.z-1]);  // front stop
 }
 
-module display() screen_mock(seat);
+module display(grow=0) screen_mock(seat, grow);
 module xiao_board() {
   translate([-xiao.x/2, pcb_y-xiao.y, pcb_z]) cube(xiao);
   translate([0,pcb_y+1.3,usb_z]) rotate([90,0,0]) linear_extrude(7.3) rr([9,3.2],1.5);
@@ -106,6 +106,7 @@ if (part=="xiao") xiao_board();
 // lifted 0.02 mm so resting contact does not count
 if (part=="clash_tray_base") intersection() { face(0.02) tray(); base(); }
 if (part=="clash_display_tray") intersection() { translate([0,0,0.02]) display(); tray(); }
+if (part=="clash_fit_display_tray") intersection() { translate([0,0,0.02]) display(grow=0.25); tray(); }
 if (part=="clash_xiao_base") intersection() { translate([0,0,0.02]) xiao_board(); base(); }
 if (part=="clash_xiao_screen") intersection() { xiao_board(); face() union() { tray(); display(); } }
 if (part=="section") difference() { union() { color("SlateGray") base(); color("Tan") face() tray(); color("Black") face() display(); color("Green") xiao_board(); } translate([0.01,-60,-5]) cube(120); }

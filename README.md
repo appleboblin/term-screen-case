@@ -1,7 +1,7 @@
 # Retro monitor case for the Corne screen dongle
 
 A 3D-printed desk case shaped like an old CRT computer. It holds a Seeed XIAO nRF52840 and a
-Waveshare 1.69" Touch LCD (27057). The screen's firmware is `zmk-term-screen`, built from `zmk-config`.
+Waveshare 1.69inch LCD Module (24382, no touch). The screen's firmware is `zmk-term-screen`, built from `zmk-config`.
 
 ![The retro monitor case with the small keyboard stand](images/monitor.png)
 
@@ -20,25 +20,30 @@ These are pictures of the 3D model, not photos. To turn it around and try the op
 
 ![The case on each of the three stands](images/stands.png)
 
-## Where things stand (Dec 4, 2026)
+## Where things stand (Dec 14, 2026)
 
-Nothing has been sliced or printed yet. The M2 screw kit is ordered. The screen arrives last.
+The first bezel was printed for the Waveshare 1.69" Touch LCD (27057). It was too tight: the glass recess
+was only 0.1 mm larger than the glass, and the corners had to be sanded and scraped to fit. That screen
+has gone back, and the design now uses the **Waveshare 1.69inch LCD Module (24382)**, the version without
+touch. Its sizes come from Waveshare's drawing and 3D model, and every screen pocket is 0.3 mm larger than
+the screen on each side. `./build.sh` checks that clearance (the `clash_fit_*` lines).
 
 **Next steps**
 
-1. Print the shell, a stand, the knobs and the badge. None of them depend on the screen's thickness.
-2. When the XIAO arrives, check that it clips into the shell, USB plugs in fully, and a paperclip reaches the reset button.
-3. When the screen arrives, measure it (below), then print a bezel, and the frame if you want it.
+1. When the new screen arrives, measure it (below), then print a bezel, and the frame if you want it.
+2. Before closing the case, check the screen and its cable plug fit the bezel without force.
 
 **Measure before printing the bezel and frame**
 
 | Measure | Expected | Setting in `hardware.scad` |
 | --- | --- | --- |
-| End of a brass post on the back → underside of the glass | 7.7 mm | `stack_h` |
-| Glass thickness at the middle (post end → front of glass is about 9.5 mm in total) | 1.8 mm | `glass_t` |
+| Circuit board, long × short side | 39.0 × 31.5 mm | `board` |
+| Glass, long × short side | 37.43 × 30.07 mm | `panel` |
+| End of a brass post on the back → front of the glass | 5.9 mm | `stud`, `board_t`, `glass_t` |
 
-If the first one is under 7.5 mm, don't tighten the screws: they would pull on the glass. Change `stack_h` and rebuild.
-Also check that the screen's cable plug has room behind the screen.
+The screen should drop into the bezel without pressing. If it doesn't, raise `screen_fit` and rebuild
+instead of sanding. If the posts are shorter than expected, don't tighten the screws hard: the glass would
+press on the bezel's front lip.
 
 **Still to decide**
 
@@ -60,7 +65,7 @@ Normal filament is fine; resin isn't needed.
 | `monitor-knobs.stl` | Three of each knob, so two sets are spares | Red |
 | `monitor-badge.stl` | Blank badge | Black |
 
-Overall size: 53 mm wide, 60 mm high, and 51 to 52 (plain stand), 69 (small keyboard) or 77 mm (large keyboard) deep.
+Overall size: 53 mm wide, 59 mm high, and 50 (plain stand), 69 (small keyboard) or 77 mm (large keyboard) deep.
 The screen stands at 72° from the desk.
 
 **Other parts**
@@ -98,7 +103,7 @@ The design is OpenSCAD code:
 | `monitor.scad` | The retro monitor |
 | `hardware.scad` | Measurements of the screen and XIAO, shared by both designs |
 | `case.scad` | The first design, a plain wedge. Kept as an alternative; prints from `stl/case-*.stl` |
-| `parts/` | 3D models of the XIAO (official) and the screen (approximate) |
+| `parts/` | 3D model of the XIAO, and where to get the screen's |
 | `viewer/` | The 3D preview, its screenshots and the script that updates it |
 | `images/` | The pictures in this README |
 
@@ -112,11 +117,13 @@ viewer/pictures.sh          # redo the pictures in this README
 Useful settings in `monitor.scad`:
 
 - `fit` (0.2 mm): the gap on each side of every inserted part. Raise it if parts are too tight.
+- `screen_fit` (0.3 mm, in `hardware.scad`): the gap on each side of the screen. Raise it if the screen is too tight.
 - `tilt` (72°): the screen's angle from the desk. Changing it means reprinting the shell.
 
 The knobs sit in recesses instead of on pegs, so there is nothing thin to snap.
 
 ## Credits
 
-The screen's mounting holes and outline come from the [Prospector](https://github.com/carrefinho/prospector)
-case by carrefinho, licensed CERN-OHL-P-2.0.
+The screen's sizes come from Waveshare's 2D drawing and 3D model of the 1.69inch LCD Module. The drop-in
+frame's outline comes from the [Prospector](https://github.com/carrefinho/prospector) case by carrefinho,
+licensed CERN-OHL-P-2.0.

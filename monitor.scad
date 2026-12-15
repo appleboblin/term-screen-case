@@ -1,4 +1,4 @@
-// Retro CRT monitor housing for the XIAO nRF52840 + Waveshare 1.69" Touch LCD (27057).
+// Retro CRT monitor housing for the XIAO nRF52840 + Waveshare 1.69" LCD Module (24382, no touch).
 // Glued on: "knobs", "badge" and a piece of 1.75 mm filament as the power light.
 // Printed parts: a front, "shell" (XIAO), and one of "stand", "keyboard_stand", "small_keyboard_stand". All screws: M2x6 button head.
 // Fronts: "bezel", or "centered_bezel" with "centered_frame" (lit area centred, black border hidden).
@@ -31,8 +31,9 @@ wall = 2.2;  floor_w = 2.4;  fit = 0.2;   // gap per side between an inserted pa
 plug_d = 5;  seat = 1;  neck = 6;  screw_w = -2.8;
 
 plug = [outer.x - 2*(wall+fit), outer.y - 2*(wall+fit)];  r_plug = r_out - wall - fit;
-ledge = seat + stack_h;  top = ledge + 4.2;  top_c = ledge + 5.4;             // front face: bezel, centered_bezel
-frame_z = ledge + glass_t + 0.2;                     // underside of the frame, just clear of the glass
+ledge = seat + stack_h;  front = ledge + glass_t;                     // panel underside, panel front
+top = front + 2.4;  top_c = front + 3.6;                               // front face: bezel, centered_bezel
+frame_z = front + front_gap;                         // underside of the frame, just clear of the glass
 z0 = stand_h;                                        // underside of the monitor
 zc = z0 + outer.y/2*sin(tilt) + neck*cos(tilt);      // seam centre
 zt = zc + outer.y/2*sin(tilt) - neck*cos(tilt);      // flat top
@@ -65,8 +66,8 @@ module bezel(centered=false) { top = centered ? top_c : top; difference() {
     // dot on the back: the screen's cable connector goes on this side
     translate([-19,-17,-plug_d-0.01]) cylinder(d=3, h=0.6);
   } else screen() hull() {
-    screen_slab(r_glass, ledge+1.6, ledge+1.7);
-    screen_slab(r_glass+surround, top, top+0.1);
+    translate([0,0,front+front_gap]) linear_extrude(0.1) window_outline();
+    translate([0,0,top]) linear_extrude(0.1) window_outline(surround);
   }
   // recesses for the glued-on parts (see details())
   translate([badge_at.x,badge_at.y,top-badge_in]) linear_extrude(2) rr(badge,0.6);
@@ -203,7 +204,7 @@ module keyboard(kb_d, key, rows, cols, space, side) {
 module sloped() multmatrix([[1,0,0,0],[0,1,0,0],[0,kb_slope,1,0]]) children();
 module keycap(w, d) slab([w-0.7,d-0.7],0.4,0,0.8);
 
-module display(centered=false) screen(centered) screen_mock(seat);
+module display(centered=false, grow=0) screen(centered) screen_mock(seat, grow);
 module xiao_board() {
   translate([-xiao.x/2, pcb_y-xiao.y, pcb_z]) cube(xiao);
   translate([0,pcb_y+1.3,usb_z]) rotate([90,0,0]) linear_extrude(7.3) rr([9,3.2],1.5);
@@ -234,6 +235,9 @@ if (part=="xiao") xiao_board();
 // lifted 0.02 mm so resting contact does not count
 if (part=="clash_bezel_shell") intersection() { face(0.02) bezel(); shell(); }
 if (part=="clash_display_bezel") intersection() { translate([0,0,0.02]) display(); bezel(); }
+// the screen 0.25 mm larger all round still fits: the 0.3 mm clearance is really there (screen_fit, front_gap)
+if (part=="clash_fit_display_bezel") intersection() { translate([0,0,0.02]) display(grow=0.25); bezel(); }
+if (part=="clash_fit_centered_display_bezel") intersection() { translate([0,0,0.02]) display(true, grow=0.25); centered_bezel(); }
 if (part=="clash_xiao_shell") intersection() { translate([0,0,0.02]) xiao_board(); shell(); }
 if (part=="clash_xiao_screen") intersection() { xiao_board(); face() union() { bezel(); display(); } }
 if (part=="clash_stand_shell") intersection() { translate([0,0,-0.02]) stand(); shell(); }
